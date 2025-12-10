@@ -1,0 +1,71 @@
+/* 1. Google Fonts MUST come first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;600;800&display=swap');
+
+/* 2. Then Tailwind */
+@import "tailwindcss";
+
+/* 3. Now your custom CSS */
+:root {
+  --max-w: 1200px;
+}
+
+body {
+  /* font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; */
+  font-family: 'Helios - Bold', Helvetica, Arial, Lucida, sans-serif;
+  color: #000;
+  background: #fff;
+}
+
+/* Simple serif headline utility */
+.serif-display {
+  font-family: 'Playfair Display', serif;
+}
+
+
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  background: black !important;
+}
+
+video:fullscreen {
+  object-fit: contain !important;
+  background: black !important;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 100%; 
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 1s ease-in-out,
+    left 1s ease-in-out,
+    opacity 0.8s ease-in-out;
+  opacity: 0;
+}
+
+/* Current Image (visible) */
+.slide.active {
+  left: 0;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Previous Image: slide out + fade out */
+.slide.prev {
+  left: -100%;
+  transform: translateX(-100%);
+  opacity: 0;         /* ← hides the previous image */
+}
+
+.invert-white {
+  filter: invert(1) brightness(2);
+}
